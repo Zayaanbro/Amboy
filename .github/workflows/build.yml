@@ -11,6 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip Project
+        run: |
+          unzip -o Amboy_Game_Optimizer.zip
+          ls -la
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
