@@ -14,6 +14,7 @@ jobs:
       - name: Unzip Project
         run: |
           unzip -o Amboy_Game_Optimizer.zip
+          printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" > gradle.properties
           ls -la
 
       - name: Set up JDK 17
@@ -35,8 +36,3 @@ jobs:
         with:
           name: Amboy-Game-Optimizer-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-      - name: Unzip Project
-        run: |
-          unzip -o Amboy_Game_Optimizer.zip
-          printf "android.useAndroidX=true\nandroid.enableJetifier=true\n" > gradle.properties
-          ls -la
